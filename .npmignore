@@ -1,0 +1,6 @@
+# Solo dist/ y templates/ se publican en npm (ver "files" en package.json)
+src/
+*.ts
+tsconfig.json
+.eslintrc*
+.prettierrc*

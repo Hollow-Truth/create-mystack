@@ -1,0 +1,32 @@
+// prisma/schema.prisma — Schema base para {{PROJECT_NAME}}
+// Define el modelo User con roles para autenticación
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ── Enum de roles de usuario ──────────────────────────────────────────────────
+enum Role {
+  USER
+  ADMIN
+}
+
+// ── Modelo de usuario ─────────────────────────────────────────────────────────
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  passwordHash String   // Hash bcrypt, nunca almacenar en texto plano
+  role         Role     @default(USER)
+  refreshToken String?  // Hash del refresh token activo (null si no hay sesión)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}

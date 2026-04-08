@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-zinc-950 text-zinc-50 antialiased;
+  }
+  body {
+    @apply bg-zinc-950 text-zinc-50 min-h-screen;
+  }
+  * {
+    @apply box-border;
+  }
+}
+
+@layer utilities {
+  .input-dark {
+    @apply w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2.5
+           text-zinc-50 placeholder:text-zinc-500 text-sm
+           focus:outline-none focus:ring-1 focus:ring-zinc-500 focus:border-zinc-500
+           transition-colors;
+  }
+
+  .btn-primary {
+    @apply w-full bg-zinc-50 text-zinc-900 font-semibold py-2.5 rounded-lg
+           hover:bg-white transition-colors
+           disabled:opacity-40 disabled:cursor-not-allowed text-sm;
+  }
+
+  .btn-ghost {
+    @apply border border-zinc-700 text-zinc-300 px-3 py-1.5 rounded-md
+           hover:bg-zinc-800 hover:border-zinc-600 transition-colors text-xs font-medium;
+  }
+
+  .btn-danger {
+    @apply border border-red-900 text-red-400 px-3 py-1.5 rounded-md
+           hover:bg-red-950 transition-colors text-xs font-medium;
+  }
+
+  .card-dark {
+    @apply bg-zinc-900 border border-zinc-800 rounded-xl;
+  }
+
+  .badge-admin {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium
+           bg-amber-500/10 text-amber-400 border border-amber-500/20;
+  }
+
+  .badge-user {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium
+           bg-zinc-800 text-zinc-400 border border-zinc-700;
+  }
+}
